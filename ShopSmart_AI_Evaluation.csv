@@ -1,0 +1,25 @@
+﻿ticket_id,method,test_group,expected_category,predicted_category,expected_priority,predicted_priority,category_correct,priority_correct,fully_correct
+SS-001,AI,Basic,Delivery,Delivery,Medium,Medium,1,1,1
+SS-002,AI,Basic,Payment,Payment,High,High,1,1,1
+SS-003,AI,Basic,Returns,Returns,Medium,Low,1,0,0
+SS-004,AI,Basic,Product inquiry,Product inquiry,Low,Low,1,1,1
+SS-005,AI,Basic,Account security,Account security,High,High,1,1,1
+SS-006,AI,Basic,Other,Other,Medium,Medium,1,1,1
+SS-007,AI,Advanced,Delivery,Delivery,Medium,Medium,1,1,1
+SS-008,AI,Advanced,Payment,Payment,High,High,1,1,1
+SS-009,AI,Advanced,Returns,Returns,Medium,Medium,1,1,1
+SS-010,AI,Advanced,Product inquiry,Product inquiry,Low,Low,1,1,1
+SS-011,AI,Advanced,Account security,Account security,High,High,1,1,1
+SS-012,AI,Advanced,Other,Other,Medium,Medium,1,1,1
+SS-001,Rule-based,Basic,Delivery,Delivery,Medium,Medium,1,1,1
+SS-002,Rule-based,Basic,Payment,Payment,High,High,1,1,1
+SS-003,Rule-based,Basic,Returns,Returns,Medium,Medium,1,1,1
+SS-004,Rule-based,Basic,Product inquiry,Product inquiry,Low,Low,1,1,1
+SS-005,Rule-based,Basic,Account security,Account security,High,High,1,1,1
+SS-006,Rule-based,Basic,Other,Other,Medium,Medium,1,1,1
+SS-007,Rule-based,Advanced,Delivery,Other,Medium,Medium,0,1,0
+SS-008,Rule-based,Advanced,Payment,Other,High,Medium,0,0,0
+SS-009,Rule-based,Advanced,Returns,Other,Medium,Medium,0,1,0
+SS-010,Rule-based,Advanced,Product inquiry,Product inquiry,Low,Low,1,1,1
+SS-011,Rule-based,Advanced,Account security,Other,High,Medium,0,0,0
+SS-012,Rule-based,Advanced,Other,Other,Medium,Medium,1,1,1
