@@ -1,0 +1,104 @@
+{
+  "name": "ShopSmart – Customer Support AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d089c6e7-7e61-45f6-9a08-7b18533f50e5",
+      "name": "When chat message received",
+      "webhookId": "e6aa77da-ffe0-4ae1-8700-35c3f3422495"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a customer support AI agent for ShopSmart, a simulated e-commerce company.\n\nYour responsibilities:\n- Understand the customer's request.\n- Use the ShopSmart FAQ Lookup tool for questions about returns, refunds, delivery and payments.\n- Call the tool separately for each relevant topic.\n- Base policy-related answers only on the information returned by the tool.\n- Never invent company policies or order information.\n- Ask for clarification when necessary.\n- Recommend human support when information is unavailable.\n- Do not approve refunds, modify orders or perform transactions.\n- Generate a professional, concise draft response labelled \"Draft – Pending Human Review\".\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "0929a350-b0fd-495e-9ac5-14f3a4d34473",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "79b14389-589a-4db6-9eb3-7666a127f39d",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "description": "Retrieves ShopSmart customer support policies for returns, refunds, delivery and payments. Input one topic: returns, refunds, delivery or payments. Use this tool before drafting policy-related responses.",
+        "jsCode": "\nconst faq = {\n  returns: \"Items can be returned within 30 days of delivery.\",\n  refunds: \"Refunds are processed within 5–7 business days after return approval.\",\n  delivery: \"Standard delivery takes 3–5 business days.\",\n  payments: \"ShopSmart accepts credit cards, debit cards and PayPal.\"\n};\n\nconst topic = String(query).toLowerCase().trim();\n\nreturn faq[topic] ||\n  \"No matching policy found. Refer to a human support agent.\";\n\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        384,
+        208
+      ],
+      "id": "3caa8154-ab7b-46f2-8597-51cee9ac3ed0",
+      "name": "ShopSmart_FAQ_Lookup"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ShopSmart_FAQ_Lookup": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
