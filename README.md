@@ -164,3 +164,30 @@ MSc E-Government | University of Koblenz, Germany
 
 Personal portfolio project for practical learning
 and professional development.
+
+
+## AI Agent with Tool Calling
+
+The ShopSmart project extends LLM-based customer support automation with a tool-calling AI agent.
+
+### Implementation
+- Self-hosted n8n using Docker
+- Google Gemini language model
+- JavaScript-based FAQ lookup tool
+- Multiple tool calls for complex customer queries
+- Draft response generation
+- Basic prompt injection testing
+
+### Evaluation Results
+The agent successfully passed 5 out of 5 synthetic test scenarios covering return policies, refund policies, multiple tool calls, unavailable order information and unauthorized refund requests.
+
+### Project Artifacts
+- [AI Agent Workflow](shopsmart-ai-agent-workflow-public.json)
+- [Agent Evaluation Report](shopsmart-agent-evaluation.md)
+
+### Current Limitations
+- FAQ policies use simulated data.
+- Business API integration is pending.
+- Human review labelling is implemented, but an enforced approval workflow is pending.
+- Results represent a limited manual evaluation, not production accuracy.
+
