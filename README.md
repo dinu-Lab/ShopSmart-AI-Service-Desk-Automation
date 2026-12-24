@@ -191,3 +191,32 @@ The agent successfully passed 5 out of 5 synthetic test scenarios covering retur
 - Human review labelling is implemented, but an enforced approval workflow is pending.
 - Results represent a limited manual evaluation, not production accuracy.
 
+
+## AI Agent V2 – Business API Integration
+
+The ShopSmart AI agent has been extended to retrieve order
+information through a simulated Order Management API.
+
+### Implemented Features
+
+- Google Gemini-powered AI agent in self-hosted n8n
+- Dynamic tool selection and execution
+- FAQ and customer policy lookup
+- HTTP GET API integration
+- Order ID extraction and validation
+- Synthetic order status retrieval
+- Draft responses labelled for human review
+
+### Project Artifacts
+
+- [AI Agent V2](shopsmart-ai-agent-workflow-v2-public.json)
+- [Order Management API](shopsmart-order-management-api-public.json)
+- [API Integration Evaluation](shopsmart-api-integration-evaluation.md)
+
+### Current Limitations
+
+- Uses synthetic customer and order data.
+- API failure-handling test remains pending due to Gemini rate limits.
+- Human approval workflow is not yet fully implemented.
+- Public workflow exports exclude private credential references.
+
