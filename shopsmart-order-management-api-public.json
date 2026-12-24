@@ -1,0 +1,55 @@
+{
+  "name": "ShopSmart – Order Management API",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "shopsmart/orders",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2a0eb8a2-5e3a-40f5-8a3e-d4fc9c7cab6b",
+      "name": "Webhook",
+      "webhookId": "a1875232-8bd5-487d-a6c7-1707a706c6fc"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst orders = {\n  \"SS-12345\": {\n    status: \"Shipped\",\n    product: \"Wireless Headphones\",\n    estimatedDelivery: \"2026-12-28\"\n  },\n  \"SS-12346\": {\n    status: \"Processing\",\n    product: \"Laptop Stand\",\n    estimatedDelivery: \"2026-12-30\"\n  },\n  \"SS-12347\": {\n    status: \"Delivered\",\n    product: \"Wireless Mouse\",\n    deliveryDate: \"2026-12-22\"\n  },\n  \"SS-12348\": {\n    status: \"Cancelled\",\n    product: \"USB-C Charger\"\n  }\n};\n\nconst orderId = String(\n  $input.first().json.query?.orderId ?? \"\"\n).trim().toUpperCase();\n\nif (!orderId) {\n  return [{ json: {\n    success: false,\n    error: \"Order ID is required.\"\n  }}];\n}\n\nif (!Object.hasOwn(orders, orderId)) {\n  return [{ json: {\n    success: false,\n    error: \"Order not found.\",\n    orderId\n  }}];\n}\n\nreturn [{ json: {\n  success: true,\n  orderId,\n  ...orders[orderId]\n}}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "40baaa1d-63a1-44b7-81b7-505098db1f0b",
+      "name": "ShopSmart Order Lookup"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "ShopSmart Order Lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
